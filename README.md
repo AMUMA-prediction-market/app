@@ -68,11 +68,6 @@ In the demo, the operator opens each day's questions at the matching Polymarket 
 | Build and checks | [Vite](https://vite.dev) 8, TypeScript 6, Vitest 5, ESLint 10 |
 | AI-assisted code | Written with [Claude Code](https://claude.com/claude-code) (Anthropic) under the team's direction; commits it worked on carry its co-author line |
 
-## Hackathon
-
-Everything in this repository was built for the NEAR Hackathon, inside its window of 19 October to 14 November 2026:
-the first commit is from 6 November.
-
 ## Licence
 
 MIT. See [`LICENSE`](LICENSE).
