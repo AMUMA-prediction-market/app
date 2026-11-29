@@ -72,7 +72,7 @@ export function MarketPage({ id }: { id: number }) {
               {phase === "closed" && <span className="pill warn">Closed, waiting for the result</span>}
               {phase === "halted" && <span className="pill warn">Stopped early, waiting for the result</span>}
               {phase === "resolved" && <span className="pill">Settled: {q.winner !== null ? q.answers[q.winner] : ""}</span>}
-              {!trusted && <span className="pill warn">Not one of Amuma's demo markets</span>}
+              {!trusted && <span className="pill warn">Not one of AMUMA's demo markets</span>}
               {replay && trusted && <span className="pill">Replay of Polymarket's trades, with an arbitrageur</span>}
               <span>Closes {dateTime(q.closeTime)}</span>
               {slug && trusted && (
@@ -105,7 +105,7 @@ export function MarketPage({ id }: { id: number }) {
           />
 
           <div className="card card-pad small muted stack" style={{ gap: 8 }}>
-            <div style={{ fontWeight: 700, color: "var(--ink)" }}>How Amuma prices this question</div>
+            <div style={{ fontWeight: 700, color: "var(--ink)" }}>How AMUMA prices this question</div>
             <div>
               The operator put up ${formatUnits(q.fund, decimals, 0)}, yet the curve prices as deep as a ${formatUnits(q.virtualLiquidity, decimals, 0)}{" "}
               market, so trades move the
@@ -161,7 +161,7 @@ function Untrusted({ q }: { q: Question }) {
   );
   return (
     <div className="card card-pad stack">
-      <div style={{ fontWeight: 700 }}>Not one of Amuma's demo markets</div>
+      <div style={{ fontWeight: 700 }}>Not one of AMUMA's demo markets</div>
       <div className="notice warn">
         Anyone can open a question on this contract, with any token and any resolver. This one is paid in another token or
         resolved by someone else, so the site shows it but does not trade it.

@@ -40,10 +40,10 @@ function isFailure(status: unknown): status is { Failure: unknown } {
 }
 
 /** The readable reason inside a failure, or null if there is none. The contract says "AIMM: ..."; people see the site's
- * name, "Amuma: ...". */
+ * name, "AMUMA: ...". */
 function reasonIn(text: string): string | null {
   const m = text.match(/AIMM: [^"\\]+/) ?? text.match(/"ExecutionError":"([^"]+)"/) ?? text.match(/Smart contract panicked: ([^"\\]+)/);
-  return m ? (m[1] ?? m[0]).replace(/AIMM: /g, "Amuma: ") : null;
+  return m ? (m[1] ?? m[0]).replace(/AIMM: /g, "AMUMA: ") : null;
 }
 
 /** The first failure message in the transaction's receipts, as reasonIn gives it. */

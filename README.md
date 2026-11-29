@@ -1,4 +1,4 @@
-# Amuma
+# AMUMA
 
 Demo at [amuma-cv4.pages.dev](https://amuma-cv4.pages.dev)
 

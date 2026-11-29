@@ -37,9 +37,9 @@ export function Ladder({
     <div className="card">
       <div className="ladder-head">
         <span>Answer</span>
-        <span style={{ textAlign: "right" }}>Amuma</span>
+        <span style={{ textAlign: "right" }}>AMUMA</span>
         <span title="How far the price can be trusted, given what the pot can pay">Range</span>
-        <span title="Polymarket's best bid and ask; Amuma inside them matches Polymarket">{poly ? "Polymarket bid–ask" : ""}</span>
+        <span title="Polymarket's best bid and ask; AMUMA inside them matches Polymarket">{poly ? "Polymarket bid–ask" : ""}</span>
         <span />
         <span />
       </div>
@@ -123,7 +123,7 @@ function PolyCell({ quote, aimm }: { quote: PolyQuote; aimm: number }) {
   return (
     <span title={`Polymarket: bid ${pct(lo)}%, ask ${pct(hi)}%`}>
       {pct(lo)}–{pct(hi)}%
-      {Math.abs(off) >= 0.05 && <span className="faint"> Amuma {off > 0 ? "+" : "−"}{Math.abs(off).toFixed(1)} outside</span>}
+      {Math.abs(off) >= 0.05 && <span className="faint"> AMUMA {off > 0 ? "+" : "−"}{Math.abs(off).toFixed(1)} outside</span>}
     </span>
   );
 }

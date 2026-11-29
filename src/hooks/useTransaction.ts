@@ -33,7 +33,7 @@ export function useTransaction() {
         // the token refuses that (say the holder is not registered with it), AIMM keeps the money as pending, so the
         // trade still counts as done and only a failure without the event is reported as one.
         if (expect ? !ev : failure) {
-          toast({ kind: "error", text: failure ?? "Amuma did not take the trade; your money came back.", href, linkText: "Details" });
+          toast({ kind: "error", text: failure ?? "AMUMA did not take the trade; your money came back.", href, linkText: "Details" });
           return false;
         }
         let text = done(ev);

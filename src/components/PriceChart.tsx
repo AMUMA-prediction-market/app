@@ -90,7 +90,7 @@ export function PriceChart({ q, points, selected, poly }: { q: Question; points:
           </span>
           <span>
             <span className="swatch line" style={{ background: "var(--accent)" }} />
-            Amuma
+            AMUMA
           </span>
           {pm.length > 0 && (
             <span>
@@ -106,7 +106,7 @@ export function PriceChart({ q, points, selected, poly }: { q: Question; points:
           height={H}
           viewBox={`0 0 ${w} ${H}`}
           role="img"
-          aria-label={`${q.answers[selected]}: Amuma's price and prediction range${pm.length ? " and Polymarket's price" : ""} over time`}
+          aria-label={`${q.answers[selected]}: AMUMA's price and prediction range${pm.length ? " and Polymarket's price" : ""} over time`}
           onPointerMove={onMove}
           onPointerLeave={() => setHover(null)}
           style={{ display: "block", touchAction: "pan-y" }}
@@ -148,7 +148,7 @@ export function PriceChart({ q, points, selected, poly }: { q: Question; points:
               {new Date(hp.time).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · block {hp.height.toLocaleString("en-US")}
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-              <span>Amuma</span>
+              <span>AMUMA</span>
               <span>{hp.price.toFixed(1)}%</span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>

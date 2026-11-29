@@ -15,8 +15,8 @@ export function Home() {
         <div className="eyebrow">Daily high</div>
         <h1>Trade tomorrow's high temperature</h1>
         <p>
-          The operator backs each question with a small fund, yet Amuma prices it as deep as a market many times larger. Next
-          to every price, Amuma publishes its prediction range: how far that price can be trusted, given what the pot
+          The operator backs each question with a small fund, yet AMUMA prices it as deep as a market many times larger. Next
+          to every price, AMUMA publishes its prediction range: how far that price can be trusted, given what the pot
           can pay.
         </p>
       </section>

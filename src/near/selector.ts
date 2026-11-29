@@ -29,6 +29,6 @@ async function make() {
   });
   // at sign-in Meteor adds a function-call access key for AIMM_CONTRACT to the account. Such a key cannot attach a
   // deposit, and every AIMM call that moves money attaches 1 yoctoNEAR, so each of those still goes through the wallet
-  const modal = setupModal(selector, { contractId: AIMM_CONTRACT, description: "Sign in to trade on Amuma, on NEAR testnet." });
+  const modal = setupModal(selector, { contractId: AIMM_CONTRACT, description: "Sign in to trade on AMUMA, on NEAR testnet." });
   return { selector, modal };
 }

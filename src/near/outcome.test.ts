@@ -72,7 +72,7 @@ describe("outcome", () => {
 
   it("finds the contract's refusal", () => {
     expect(aimmEvents(refused)).toHaveLength(0);
-    expect(failureOf(refused)).toBe("Amuma: cost 24792066 above max_cost");
+    expect(failureOf(refused)).toBe("AMUMA: cost 24792066 above max_cost");
     expect(hashOf(refused)).toBe("6yPY");
   });
 
@@ -110,9 +110,9 @@ describe("walletErrorText", () => {
     new Error(JSON.stringify({ index: 0, kind: { index: 0, kind: { FunctionCallError: { ExecutionError: `Smart contract panicked: ${panic}` } } } }));
 
   it("reads AIMM's reason out of a thrown contract failure, TradingClosed included", () => {
-    expect(walletErrorText(nested("AIMM: TradingClosed"))).toBe("Amuma: TradingClosed");
-    expect(walletErrorText(nested("AIMM: proceeds 5 below min_proceeds 6"))).toBe("Amuma: proceeds 5 below min_proceeds 6");
-    expect(walletErrorText(new Error("Smart contract panicked: AIMM: TradingClosed"))).toBe("Amuma: TradingClosed");
+    expect(walletErrorText(nested("AIMM: TradingClosed"))).toBe("AMUMA: TradingClosed");
+    expect(walletErrorText(nested("AIMM: proceeds 5 below min_proceeds 6"))).toBe("AMUMA: proceeds 5 below min_proceeds 6");
+    expect(walletErrorText(new Error("Smart contract panicked: AIMM: TradingClosed"))).toBe("AMUMA: TradingClosed");
     expect(walletErrorText(nested("The account trader.testnet is not registered"))).toBe("Smart contract panicked: The account trader.testnet is not registered");
   });
 
