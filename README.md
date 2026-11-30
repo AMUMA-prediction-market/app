@@ -1,9 +1,9 @@
 # AMUMA
 
-Demo at [amuma-cv4.pages.dev](https://amuma-cv4.pages.dev)
+Demo at [AMUMA-cv4.pages.dev](https://AMUMA-cv4.pages.dev)
 
 The contract, its Rust engine and the whitepaper are in
-[Amuma-prediction-market/aimm](https://github.com/Amuma-prediction-market/aimm).
+[AMUMA-prediction-market/AIMM](https://github.com/AMUMA-prediction-market/AIMM).
 
 ## Run it
 
