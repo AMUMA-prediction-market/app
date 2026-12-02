@@ -2,28 +2,20 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { REFRESH_MS } from "../config";
-import { getQuestion, holdings, isTrusted, pendingOf, phaseOf, questionCount, type Question } from "../near/aimm";
-import { nearBalance } from "../near/rpc";
-import { isRegistered, registrationCost, tokenBalance, tokenMeta } from "../near/token";
+import { allQuestions, getQuestion, holdings, isTrusted, phaseOf, type Question } from "../chain/aimm";
+import { solBalance } from "../chain/rpc";
+import { tokenBalance, tokenMeta } from "../chain/token";
 import { loadHistory } from "../lib/history";
 import { splitTitle } from "../lib/format";
 import { polymarketHistory, polymarketPrices, slugFor } from "../lib/polymarket";
 
 /** The demo's questions, newest first: those paid in the configured collateral and resolved by a trusted account
- * (isTrusted). Anyone can open a question on the contract, and the others are never listed. Reading them all is one
- * call per question, so the list refreshes only where it is shown. A question that cannot be read is left out rather
- * than failing the list; only when none can be read does the list fail. */
+ * (isTrusted). Anyone can open a question with the program, and the others are never listed. A question that cannot be
+ * read is left out rather than failing the list; only when none can be read does the list fail. */
 export function useQuestions(live = true) {
   return useQuery({
     queryKey: ["questions"],
-    queryFn: async () => {
-      const n = await questionCount();
-      const reads = await Promise.allSettled(Array.from({ length: n }, (_, i) => getQuestion(i + 1)));
-      const read = reads.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
-      const failed = reads.find((r): r is PromiseRejectedResult => r.status === "rejected");
-      if (read.length === 0 && failed) throw failed.reason;
-      return read.filter((q) => isTrusted(q)).reverse();
-    },
+    queryFn: async () => (await allQuestions()).filter((q) => isTrusted(q)).reverse(),
     refetchInterval: live ? 60_000 : false,
     staleTime: live ? 2_000 : Infinity,
   });
@@ -41,27 +33,19 @@ export function useAccount(token: string | undefined, accountId: string | null) 
   return useQuery({
     queryKey: ["account", token, accountId],
     queryFn: async () => {
-      const [balance, registered, near, cost] = await Promise.all([
-        tokenBalance(token!, accountId!),
-        isRegistered(token!, accountId!),
-        nearBalance(accountId!),
-        registrationCost(token!),
-      ]);
-      return { balance, registered, near: near ?? 0n, registrationCost: cost };
+      const [balance, sol] = await Promise.all([tokenBalance(token!, accountId!), solBalance(accountId!)]);
+      return { balance, sol };
     },
     enabled: !!token && !!accountId,
     refetchInterval: REFRESH_MS * 2,
   });
 }
 
-export function useHoldings(id: number, accountId: string | null) {
+export function useHoldings(q: Question | undefined, accountId: string | null) {
   return useQuery({
-    queryKey: ["holdings", id, accountId],
-    queryFn: async () => {
-      const [h, pending] = await Promise.all([holdings(id, accountId!), pendingOf(id, accountId!)]);
-      return { ...h, pending };
-    },
-    enabled: !!accountId,
+    queryKey: ["holdings", q?.id, accountId],
+    queryFn: () => holdings(q!, accountId!),
+    enabled: !!q && !!accountId,
     refetchInterval: REFRESH_MS,
   });
 }
@@ -82,15 +66,14 @@ export function useHistory(q: Question | undefined) {
   const live = q ? phaseOf(q) === "trading" : false;
   return useQuery({
     queryKey: ["history", q?.id],
-    // a live question's recent blocks come from the regular node, which allows many more reads than the archival one
     // the signal stops the reads when the page is left, so the next market's chart does not wait behind them
-    queryFn: ({ signal }) => loadHistory(q!.id, q!.closeTime, live ? 48 : 20, signal),
+    queryFn: ({ signal }) => loadHistory(q!, signal),
     enabled: !!q && q.opened,
     // a settled question's past never changes; a live one gains a point now and then. After a failure both try again
     // on a timer, as the page promises
     staleTime: live ? 120_000 : Infinity,
     refetchInterval: (query) => (live || query.state.status === "error" ? 120_000 : false),
-    // a failure is most likely the archival node's rate limit: try again in a minute rather than at once
+    // a failure is most likely the node's rate limit: try again in a minute rather than at once
     retry: 2,
     retryDelay: 60_000,
   });

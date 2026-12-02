@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { HistoryPoint } from "../lib/history";
 import type { PricePoint } from "../lib/polymarket";
 import { wadToNumber } from "../lib/units";
-import type { Question } from "../near/aimm";
+import type { Question } from "../chain/aimm";
 
 const H = 260;
 const PAD = { l: 44, r: 12, t: 12, b: 28 };

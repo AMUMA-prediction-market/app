@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { payoutAfterBuy, payoutRate, winningSupply } from "./payout";
 import { WAD } from "./units";
-import type { Question } from "../near/aimm";
+import type { Question } from "../chain/aimm";
 
 const q = {
   answers: ["a", "b", "c"],

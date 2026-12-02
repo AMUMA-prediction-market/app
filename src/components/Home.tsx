@@ -1,7 +1,7 @@
 import { useNow, useQuestions } from "../hooks/data";
 import { CITIES, cityOfTitle, splitTitle, timeLeft, type City } from "../lib/format";
 import { formatPercent } from "../lib/units";
-import { phaseOf, type Question } from "../near/aimm";
+import { phaseOf, type Question } from "../chain/aimm";
 
 /** The front page: two choices, New York and London. Each city's questions are on its own page (CityPage). */
 export function Home() {
@@ -46,7 +46,7 @@ function CityChoice({ city, questions, loading, now }: { city: City; questions: 
     <a className="card city-card" href={`#/${city.slug}`}>
       <span className="city-name">{city.name}</span>
       {loading ? (
-        <span className="muted small">Reading testnet…</span>
+        <span className="muted small">Reading devnet…</span>
       ) : next && lead !== null ? (
         <span className="city-now">
           <span className="pill live">Closes in {timeLeft(next.closeTime - now)}</span>

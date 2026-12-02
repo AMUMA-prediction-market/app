@@ -1,5 +1,5 @@
 import { formatPayout, formatUnits, WAD } from "../lib/units";
-import type { Question } from "../near/aimm";
+import type { Question } from "../chain/aimm";
 
 /** What backs the question: the operator's fund, the depth it prices at, the pot, and what a winner is paid. */
 export function Stats({ q, decimals, symbol }: { q: Question; decimals: number; symbol: string }) {

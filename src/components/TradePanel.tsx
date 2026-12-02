@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { GAS_FAUCET_URL, REFRESH_MS } from "../config";
+import { REFRESH_MS } from "../config";
 import { useAccount, useHoldings } from "../hooks/data";
-import { useFaucet } from "../hooks/useFaucet";
-import { GAS_NEEDED, useGasFaucet } from "../hooks/useGasFaucet";
+import { SOL_NEEDED, useFaucet } from "../hooks/useFaucet";
 import { useTransaction } from "../hooks/useTransaction";
 import { tokensFor } from "../lib/curve";
 import { payoutAfterBuy } from "../lib/payout";
 import { formatCents, formatPayout, formatUnits, normalizeAmount, parseUnits, WAD, wadToNumber } from "../lib/units";
-import { buyTx, noPayout, quoteBuy, quoteSell, sellTx, type Phase, type Question } from "../near/aimm";
-import { useWallet } from "../near/wallet";
+import { buyTx, noPayout, quoteBuy, quoteSell, sellTx, type Phase, type Question } from "../chain/aimm";
+import { useWallet } from "../chain/wallet";
+import { shortAccount } from "../lib/format";
 import type { Selection } from "./Ladder";
 
 /** How far the price may move between the quote and the trade before the contract refuses it. */
@@ -18,8 +18,7 @@ const SLIPPAGE_BPS = 100n;
 /** A quote that cannot be found for this amount, however often it is asked: not worth retrying. */
 class NoQuote extends Error {}
 
-/** The contract's reasons for refusing a quote, said plainly. The view call's error carries the name after "AIMM: ",
- * wrapped in node text that is no use to a trader. */
+/** The program's reasons for refusing a quote, said plainly. The read's error carries the name after "AMUMA: ". */
 const REASONS: Record<string, string> = {
   TradingClosed: "Trading on this question has closed.",
   SaleTooSmall: "This sale is too small for the contract to price; sell a few more tokens.",
@@ -33,7 +32,7 @@ const REASONS: Record<string, string> = {
 
 function quoteError(err: unknown): string {
   const text = err instanceof Error ? err.message : String(err);
-  const name = text.match(/AIMM: ([A-Za-z]+)/)?.[1];
+  const name = text.match(/AMUMA: ([A-Za-z]+)/)?.[1];
   if (name) return REASONS[name] ?? name;
   return err instanceof NoQuote ? text : "The node did not answer just now; it will ask again.";
 }
@@ -77,9 +76,8 @@ export function TradePanel({
 }) {
   const wallet = useWallet();
   const account = useAccount(q.collateral, wallet.accountId);
-  const held = useHoldings(q.id, wallet.accountId);
-  const faucet = useFaucet(q.collateral);
-  const gas = useGasFaucet(wallet.accountId);
+  const held = useHoldings(q, wallet.accountId);
+  const faucet = useFaucet(wallet.accountId);
   const tx = useTransaction();
   // one amount per tab: dollars to spend carry over between answers, tokens to sell are their own
   const [texts, setTexts] = useState<Record<Side, string>>({ buy: "", sell: "" });
@@ -108,7 +106,7 @@ export function TradePanel({
       const feeShare = 1 + wadToNumber(q.feeRate);
       let tokens = BigInt(Math.floor(tokensFor(Number(spend) / feeShare, wadToNumber(price), Number(q.depth), yes)));
       for (let k = 0; k < 4 && tokens > 0n; k++) {
-        const quote = await quoteBuy(q.id, range, yes, tokens);
+        const quote = await quoteBuy(q, range, yes, tokens);
         if (quote.total <= spend) return { tokens, quote };
         tokens = (tokens * spend * 9_995n) / (quote.total * 10_000n);
       }
@@ -121,7 +119,7 @@ export function TradePanel({
     queryKey: ["quoteSell", q.id, range, yes, debounced?.toString()],
     enabled: side === "sell" && phase === "trading" && !!debounced && debounced > 0n && debounced <= owned,
     refetchInterval: REFRESH_MS,
-    queryFn: () => quoteSell(q.id, range, yes, debounced!),
+    queryFn: () => quoteSell(q, range, yes, debounced!),
   });
 
   const fresh = amount === debounced;
@@ -154,21 +152,19 @@ export function TradePanel({
   if (phase !== "trading") action = { label: phase === "resolved" ? "Settled" : "Trading has closed", disabled: true };
   else if (!wallet.accountId) action = { label: "Connect wallet to trade", onClick: wallet.signIn };
   else if (!account.data) action = { label: "Loading your account…", disabled: true };
-  else if (account.data.near < GAS_NEEDED && !GAS_FAUCET_URL)
-    action = { label: "Your account needs testnet NEAR", disabled: true, tone: "warn", note: "Every trade pays a little NEAR for gas. Your wallet's testnet faucet can send some." };
-  else if (account.data.near < GAS_NEEDED)
+  else if ((account.data.sol < SOL_NEEDED || (side === "buy" && balance === 0n)) && !faucet.available)
     action = {
-      label: gas.pending ? "Sending testnet NEAR…" : "Get testnet NEAR for gas",
-      onClick: () => void gas.run(),
-      disabled: gas.pending,
-      note: "Every trade needs a little NEAR for gas. This sends your account 0.25 testnet NEAR, free.",
+      label: account.data.sol < SOL_NEEDED ? "Your account needs devnet SOL" : `Your account needs ${symbol}`,
+      disabled: true,
+      tone: "warn",
+      note: "Every trade pays a small fee in SOL. faucet.solana.com sends devnet SOL free.",
     };
-  else if (side === "buy" && (!account.data.registered || balance === 0n))
+  else if (account.data.sol < SOL_NEEDED || (side === "buy" && balance === 0n))
     action = {
-      label: `Get 1,000 test ${symbol}`,
-      onClick: faucet.run,
+      label: faucet.pending ? "Sending…" : `Get 1,000 test ${symbol}`,
+      onClick: () => void faucet.run(),
       disabled: !faucet.ready,
-      note: `${symbol} is a test dollar with a free faucet. ${account.data.registered ? "One approval mints 1,000." : "One approval registers your account with it and mints 1,000."}`,
+      note: `${symbol} is a test dollar with a free faucet. It also sends a little devnet SOL for fees if your account has almost none.`,
     };
   else if (amountProblem(text, decimals)) action = { label: amountProblem(text, decimals)!, disabled: true, tone: "error" };
   else if (!amount || amount === 0n) action = { label: side === "buy" ? "Enter an amount" : "Enter how many to sell", disabled: true };
@@ -187,9 +183,9 @@ export function TradePanel({
           {phase === "resolved"
             ? `${q.winner !== null ? q.answers[q.winner] : "The result"} won. Holders of winning tokens redeem them below; a redemption pays only the holder, so anyone may trigger it.`
             : phase === "closed"
-              ? `${q.resolver} reports the result after the close; then winning tokens can be redeemed.`
+              ? `${shortAccount(q.resolver)} reports the result after the close; then winning tokens can be redeemed.`
               : phase === "halted"
-                ? `Trading was stopped early. ${q.resolver} reports the result; then winning tokens can be redeemed.`
+                ? `Trading was stopped early. ${shortAccount(q.resolver)} reports the result; then winning tokens can be redeemed.`
                 : "This question is not open for trading."}
         </div>
       </div>

@@ -46,5 +46,5 @@ export function dateTime(ms: number): string {
 }
 
 export function shortAccount(id: string): string {
-  return id.length > 22 ? `${id.slice(0, 10)}…${id.slice(-8)}` : id;
+  return id.length > 22 ? `${id.slice(0, 4)}…${id.slice(-4)}` : id;
 }

@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
-import { AIMM_CONTRACT, EXPLORER_URL } from "../config";
+import { explorerAccount, PROGRAM_ID } from "../config";
 import { useHistory, useNow, usePolymarket, usePolymarketHistory, useQuestion, useTokenMeta } from "../hooks/data";
-import { cityOfTitle, dateTime, splitTitle, timeLeft } from "../lib/format";
+import { cityOfTitle, dateTime, shortAccount, splitTitle, timeLeft } from "../lib/format";
 import { formatUnits } from "../lib/units";
 import { slugFor } from "../lib/polymarket";
-import { isTrusted, phaseOf, type Question } from "../near/aimm";
+import { isTrusted, phaseOf, type Question } from "../chain/aimm";
 import { Ladder, type Selection } from "./Ladder";
 import { Position } from "./Position";
 import { PriceChart } from "./PriceChart";
@@ -28,7 +28,7 @@ export function MarketPage({ id }: { id: number }) {
   const panel = useRef<HTMLElement>(null);
 
   // a failed refetch keeps the question it had; only a question never read at all gets this card
-  if (question.isError && !q) return <div className="card empty">There is no question {id} on {AIMM_CONTRACT}, or testnet is out of reach.</div>;
+  if (question.isError && !q) return <div className="card empty">There is no question {id}, or Solana devnet is out of reach.</div>;
   if (q && meta.isError && !meta.data)
     return (
       <div className="stack">
@@ -118,11 +118,15 @@ export function MarketPage({ id }: { id: number }) {
               believes the chance is above the range buys Yes; below it, No.
             </div>
             <div className="faint">
-              {trusted && `Resolved by ${q.resolver} with Polymarket's result after the close. `}Contract{" "}
-              <a href={`${EXPLORER_URL}/address/${AIMM_CONTRACT}`} target="_blank" rel="noreferrer">
-                {AIMM_CONTRACT}
+              {trusted && `Resolved by ${shortAccount(q.resolver)} with Polymarket's result after the close. `}Question {q.id},{" "}
+              <a href={explorerAccount(q.address)} target="_blank" rel="noreferrer">
+                {shortAccount(q.address)}
               </a>
-              , question {q.id}.
+              , on program{" "}
+              <a href={explorerAccount(PROGRAM_ID)} target="_blank" rel="noreferrer">
+                {shortAccount(PROGRAM_ID)}
+              </a>
+              .
             </div>
           </div>
         </div>
@@ -155,8 +159,8 @@ export function MarketPage({ id }: { id: number }) {
  * reader can judge it. The site shows it but does not trade it. */
 function Untrusted({ q }: { q: Question }) {
   const account = (id: string) => (
-    <a href={`${EXPLORER_URL}/address/${id}`} target="_blank" rel="noreferrer">
-      {id}
+    <a href={explorerAccount(id)} target="_blank" rel="noreferrer">
+      {shortAccount(id)}
     </a>
   );
   return (

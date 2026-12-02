@@ -1,7 +1,7 @@
 import { useNow, useQuestions, useTokenMeta } from "../hooks/data";
 import { CITIES, cityOfTitle, splitTitle, timeLeft, type City } from "../lib/format";
 import { formatPercent, formatUnits } from "../lib/units";
-import { phaseOf, type Question } from "../near/aimm";
+import { phaseOf, type Question } from "../chain/aimm";
 
 /** One city's questions: the ones trading now, then the closed and settled ones. No other city's appear here; the
  * switch at the top moves to the other city. */
@@ -32,7 +32,7 @@ export function CityPage({ city }: { city: City }) {
           <div className="card skeleton" style={{ height: 230 }} />
         </div>
       ) : questions.isError && !questions.data ? (
-        <div className="card empty">Could not reach NEAR testnet. It will retry on its own.</div>
+        <div className="card empty">Could not reach Solana devnet. It will retry on its own.</div>
       ) : live.length === 0 ? (
         <div className="card empty">Nothing is trading in {city.name} right now. The next day opens when Polymarket lists it.</div>
       ) : (
