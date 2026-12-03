@@ -1,3 +1,4 @@
+import { WHITEPAPER_URL } from "../config";
 import { useNow, useQuestions } from "../hooks/data";
 import { CITIES, cityOfTitle, splitTitle, timeLeft, type City } from "../lib/format";
 import { formatPercent } from "../lib/units";
@@ -32,6 +33,20 @@ export function Home() {
             now={now}
           />
         ))}
+      </div>
+
+      <h2 className="section-title docs-title" id="docs">
+        Docs
+      </h2>
+      <div className="city-grid">
+        <a className="card city-card" href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
+          <span className="city-name">Whitepaper</span>
+          <span className="muted small">
+            The Adaptive Information Market Mechanism: how a small fund prices like a deep market, how the pot pays winners, and what the
+            prediction range means.
+          </span>
+          <span className="city-go">Read on GitHub ↗</span>
+        </a>
       </div>
     </>
   );

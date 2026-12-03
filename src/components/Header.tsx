@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CLUSTER, COLLATERAL, explorerAccount } from "../config";
+import { CLUSTER, COLLATERAL, explorerAccount, WHITEPAPER_URL } from "../config";
 import { useAccount, useTokenMeta } from "../hooks/data";
 import { useFaucet } from "../hooks/useFaucet";
 import { formatUnits } from "../lib/units";
@@ -36,6 +36,9 @@ export function Header() {
         </a>
         <span className="pill net-pill">Solana {CLUSTER === "devnet" ? "devnet" : "mainnet"}</span>
         <span className="spacer" />
+        <a className="small nav-link" href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
+          Docs
+        </a>
         {wallet.accountId ? (
           <>
             {account.data && meta.data && (

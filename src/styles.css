@@ -934,3 +934,11 @@ button:disabled {
     width: auto;
   }
 }
+
+.docs-title {
+  margin-top: 40px;
+}
+.nav-link {
+  color: var(--ink);
+  font-weight: 600;
+}

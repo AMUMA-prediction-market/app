@@ -23,5 +23,8 @@ export const POLYMARKET_API = env.VITE_POLYMARKET_API ?? "https://gamma-api.poly
 /** Polymarket's order-book API, for its price history. */
 export const POLYMARKET_CLOB = env.VITE_POLYMARKET_CLOB ?? "https://clob.polymarket.com";
 
+/** The whitepaper, on GitHub. */
+export const WHITEPAPER_URL = env.VITE_WHITEPAPER_URL ?? "https://github.com/AMUMA-prediction-market/aimm/blob/main/whitepaper/aimm.pdf";
+
 /** How long a quote, a price or a balance is shown before it is read again. */
 export const REFRESH_MS = 8_000;
