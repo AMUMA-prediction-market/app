@@ -26,13 +26,8 @@ export function Header() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <a className="brand" href="#/">
-          <span className="brand-mark" aria-hidden>
-            <svg width="16" height="16" viewBox="0 0 32 32">
-              <path d="M5 25h22M9.5 19l6.5-11 6.5 11" stroke="white" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-          AMUMA
+        <a className="brand" href="#/" aria-label="AMUMA home">
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="AMUMA" width={120} height={30} />
         </a>
         <span className="pill net-pill">Solana {CLUSTER === "devnet" ? "devnet" : "mainnet"}</span>
         <span className="spacer" />

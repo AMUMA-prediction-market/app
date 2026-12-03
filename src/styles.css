@@ -942,3 +942,15 @@ button:disabled {
   color: var(--ink);
   font-weight: 600;
 }
+
+.brand-logo {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+@media (prefers-color-scheme: dark) {
+  /* the wordmark is near-black; turned white on the dark header */
+  .brand-logo {
+    filter: invert(1);
+  }
+}
