@@ -16,6 +16,9 @@ export const RPC_URL = env.VITE_RPC_URL ?? "https://api.devnet.solana.com";
 /** Sends a new account a little SOL for fees and 1,000 test dollars, set at build time. Without one the site points a
  * new account at the public devnet faucet. */
 export const FAUCET_URL = env.VITE_FAUCET_URL ?? "";
+/** Serves a question's price history from a node without the public one's tight limits, set at build time. Without it
+ * the site reads the history from the public node itself, slowly. */
+export const HISTORY_URL = env.VITE_HISTORY_URL ?? "";
 export const explorerTx = (sig: string) => `https://explorer.solana.com/tx/${sig}${CLUSTER === "devnet" ? "?cluster=devnet" : ""}`;
 export const explorerAccount = (a: string) => `https://explorer.solana.com/address/${a}${CLUSTER === "devnet" ? "?cluster=devnet" : ""}`;
 /** Polymarket's public market data, shown beside AIMM's prices for the questions this app mirrors. */

@@ -86,9 +86,9 @@ export function MarketPage({ id }: { id: number }) {
           <Stats q={q} decimals={decimals} symbol={symbol} />
 
           {history.isPending && q.opened ? (
-            <div className="card card-pad small faint">Reading the price history from past blocks…</div>
+            <div className="card card-pad small faint">Reading the price history from the chain…</div>
           ) : history.isError && !history.data ? (
-            <div className="card card-pad small faint">The price history could not be read from the archival node just now; it will try again.</div>
+            <div className="card card-pad small faint">The price history could not be read just now; it will try again.</div>
           ) : history.data && history.data.length > 1 ? (
             <PriceChart q={q} points={history.data} selected={selection.range} poly={trusted ? polyHistory.data : undefined} />
           ) : null}

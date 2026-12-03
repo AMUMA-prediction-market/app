@@ -8,8 +8,8 @@ const H = 260;
 const PAD = { l: 44, r: 12, t: 12, b: 28 };
 
 /** One answer over time: AIMM's prediction range as a band, AIMM's price as a line, Polymarket's traded price as a
- * dashed line. The axis is zoomed to the data, so a band a few points wide is visible. AIMM's points are the contract's
- * state at past blocks; hovering shows the block. */
+ * dashed line. The axis is zoomed to the data, so a band a few points wide is visible. AIMM's points are the prices
+ * its trades left, read from their transactions; hovering shows the slot. */
 export function PriceChart({ q, points, selected, poly }: { q: Question; points: HistoryPoint[]; selected: number; poly: PricePoint[] | undefined }) {
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(640);
@@ -145,7 +145,7 @@ export function PriceChart({ q, points, selected, poly }: { q: Question; points:
         {hp && (
           <div className="chart-tip num" style={{ left: Math.min(Math.max(0, (x(hp.time) / w) * 100 - 10), 60) + "%", top: 8 }}>
             <div className="faint" style={{ marginBottom: 4 }}>
-              {new Date(hp.time).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · block {hp.height.toLocaleString("en-US")}
+              {new Date(hp.time).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · slot {hp.height.toLocaleString("en-US")}
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
               <span>AMUMA</span>
