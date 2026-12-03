@@ -1,4 +1,4 @@
-import { WHITEPAPER_URL } from "../config";
+import { LINKEDIN_URL, WHITEPAPER_URL } from "../config";
 import { useNow, useQuestions } from "../hooks/data";
 import { CITIES, cityOfTitle, splitTitle, timeLeft, type City } from "../lib/format";
 import { formatPercent } from "../lib/units";
@@ -46,6 +46,11 @@ export function Home() {
             prediction range means.
           </span>
           <span className="city-go">Read on GitHub ↗</span>
+        </a>
+        <a className="card city-card" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+          <span className="city-name">News</span>
+          <span className="muted small">Updates from the AMUMA team.</span>
+          <span className="city-go">Follow on LinkedIn ↗</span>
         </a>
       </div>
     </>
