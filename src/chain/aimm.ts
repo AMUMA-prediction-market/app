@@ -161,10 +161,10 @@ function readMarket(data: Uint8Array): MarketAccount {
 /** Runs a read-only instruction by simulation and returns what it returned. The question's operator pays the fee of a
  * transaction that is never sent, since a simulation needs an existing fee payer. */
 async function simulate(ix: TransactionInstruction, payer: PublicKey): Promise<Reader> {
-  const { blockhash } = await connection.getLatestBlockhash();
+  // the node puts in a fresh blockhash itself (replaceRecentBlockhash), so none needs reading first
   const msg = new TransactionMessage({
     payerKey: payer,
-    recentBlockhash: blockhash,
+    recentBlockhash: PublicKey.default.toBase58(),
     instructions: [ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), ix],
   }).compileToV0Message();
   const sim = await connection.simulateTransaction(new VersionedTransaction(msg), { sigVerify: false, replaceRecentBlockhash: true });
@@ -217,10 +217,16 @@ function tokenProgramOf(mint: PublicKey): Promise<string> {
   return owners.get(key)!;
 }
 
-async function toQuestion(address: PublicKey, m: MarketAccount): Promise<Question> {
+/** What a question shows before its prices are read: nothing to price, every winner paid in full. */
+const unpriced = (n: number): Snapshot => ({ prices: [], lower: [], upper: [], payouts: Array<bigint>(n).fill(WAD_N), virtualLiquidity: 0n });
+const WAD_N = 10n ** 18n;
+
+/** A question from its account. Its prices are read too (one simulation) unless `price` is false: a list of many
+ * questions reads them only for the ones still trading, since a public node limits how often it is asked. */
+async function toQuestion(address: PublicKey, m: MarketAccount, price = true): Promise<Question> {
   const c = m.core;
   const live = c.depth !== null && !c.resolved;
-  const [snap, tokenProgram] = await Promise.all([snapshot(address, m.operator), tokenProgramOf(m.collateral)]);
+  const [snap, tokenProgram] = await Promise.all([price && c.depth !== null ? snapshot(address, m.operator) : Promise.resolve(unpriced(m.answers.length)), tokenProgramOf(m.collateral)]);
   const ms = (ns: bigint) => Number(ns / 1_000_000n);
   return {
     id: m.id,
@@ -272,7 +278,9 @@ export async function allQuestions(): Promise<Question[]> {
       return [];
     }
   });
-  const read = await Promise.allSettled(markets.map(({ pubkey, m }) => toQuestion(pubkey, m)));
+  const now = BigInt(Date.now()) * 1_000_000n;
+  const trading = (m: MarketAccount) => m.core.depth !== null && !m.core.resolved && !m.core.halted && now < m.core.closeTime;
+  const read = await Promise.allSettled(markets.map(({ pubkey, m }) => toQuestion(pubkey, m, trading(m))));
   const ok = read.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
   const failed = read.find((r): r is PromiseRejectedResult => r.status === "rejected");
   if (ok.length === 0 && failed) throw failed.reason;
