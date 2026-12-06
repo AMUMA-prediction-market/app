@@ -17,8 +17,8 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173 and connect any Solana wallet set to devnet (Phantom, Solflare, Backpack and others are
-found automatically). Trading pays small fees in devnet SOL, and a first trade on a question pays the rent of your
+Open http://localhost:5173 and connect Phantom or Solflare, set to devnet. Other
+wallets are not offered. Trading pays small fees in devnet SOL, and a first trade on a question pays the rent of your
 position, which comes back when it is redeemed. With a faucet configured (`VITE_FAUCET_URL`), the account menu and the
 trade form send 1,000 tUSD, the test dollar, and a little devnet SOL if the wallet has almost none; without one, use
 [faucet.solana.com](https://faucet.solana.com).
@@ -62,7 +62,7 @@ In the demo, the operator opens each day's questions at the matching Polymarket 
 | | |
 |---|---|
 | Interface | [React](https://react.dev) 19, [TanStack Query](https://tanstack.com/query) 5 |
-| Wallet and Solana | [Solana Wallet Adapter](https://github.com/anza-xyz/wallet-adapter), `@solana/web3.js` 1, `@solana/spl-token`, `buffer` |
+| Wallet and Solana | Phantom and Solflare through [Solana Wallet Adapter](https://github.com/anza-xyz/wallet-adapter), `@solana/web3.js` 1, `@solana/spl-token`, `buffer` |
 | Build and checks | [Vite](https://vite.dev) 8, TypeScript 6, Vitest 5, ESLint 10 |
 | AI-assisted code | Written with [Claude Code](https://claude.com/claude-code) (Anthropic) under the team's direction; commits it worked on carry its co-author line |
 
