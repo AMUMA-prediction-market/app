@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { explorerAccount, PROGRAM_ID } from "../config";
+import { explorerAccount, PROGRAM_ID, WHITEPAPER_URL } from "../config";
 import { useHistory, useNow, usePolymarket, usePolymarketHistory, useQuestion, useTokenMeta } from "../hooks/data";
 import { dateTime, shortAccount, splitTitle, timeLeft } from "../lib/format";
 import { slugFor } from "../lib/polymarket";
@@ -109,7 +109,11 @@ export function MarketPage({ id }: { id: number }) {
             <a href={explorerAccount(PROGRAM_ID)} target="_blank" rel="noreferrer">
               {shortAccount(PROGRAM_ID)}
             </a>
-            . How the prices, the pot and the prediction range work: <a href="#/docs">Docs</a>.
+            . How the prices, the pot and the prediction range work:{" "}
+            <a href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
+              whitepaper ↗
+            </a>
+            .
           </div>
         </div>
 
