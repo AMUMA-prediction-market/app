@@ -12,7 +12,11 @@ export const RESOLVERS: readonly string[] = (env.VITE_RESOLVERS ?? "22SVaGYVuUwv
   .split(",")
   .map((s: string) => s.trim())
   .filter(Boolean);
+/** Where the site reads the chain and sends transactions: the bot's endpoint, set at build time, so visitors are not
+ * held to the public node's limits; the public node otherwise. */
 export const RPC_URL = env.VITE_RPC_URL ?? "https://api.devnet.solana.com";
+/** Confirmations arrive over a websocket, which the bot's endpoint does not carry: the public node's. */
+export const WS_URL = env.VITE_WS_URL ?? "wss://api.devnet.solana.com";
 /** Sends a new account a little SOL for fees and 1,000 test dollars, set at build time. Without one the site points a
  * new account at the public devnet faucet. */
 export const FAUCET_URL = env.VITE_FAUCET_URL ?? "";

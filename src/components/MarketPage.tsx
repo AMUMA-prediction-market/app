@@ -5,7 +5,7 @@ import { dateTime, shortAccount, splitTitle, timeLeft } from "../lib/format";
 import { slugFor } from "../lib/polymarket";
 import { isTrusted, phaseOf, type Question } from "../chain/aimm";
 import { Ladder, type Selection } from "./Ladder";
-import { MarketSwitcher } from "./MarketSwitcher";
+import { MarketName } from "./Markets";
 import { Position } from "./Position";
 import { PriceChart } from "./PriceChart";
 import { Stats } from "./Stats";
@@ -61,7 +61,7 @@ export function MarketPage({ id }: { id: number }) {
       <div className="market-layout">
         <div className="stack" style={{ gap: 16 }}>
           <div className="ticker card">
-            <MarketSwitcher q={q} />
+            <MarketName q={q} />
             <Stats q={q} decimals={decimals} symbol={symbol} />
             <div className="ticker-meta">
               {phase === "trading" && <span className="pill live">Closes in {timeLeft(q.closeTime - now)}</span>}

@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { Docs } from "./components/Docs";
+import { Markets } from "./components/Markets";
 import { MarketPage } from "./components/MarketPage";
 import { useNow, useQuestions } from "./hooks/data";
 import { cityBySlug, cityOfTitle, type City } from "./lib/format";
 import { phaseOf } from "./chain/aimm";
 
-type Route = { page: "home" } | { page: "docs" } | { page: "city"; city: City } | { page: "market"; id: number };
+type Route = { page: "home" } | { page: "docs" } | { page: "markets" } | { page: "city"; city: City } | { page: "market"; id: number };
 
-/** #/q/15 is a question, #/docs the docs, #/new-york or #/london that city's next question, anything else the next
+/** #/q/15 is a question, #/markets the list of them, #/docs the docs, #/new-york or #/london that city's next question, anything else the next
  * question of all. */
 function parse(hash: string): Route {
   if (/^#\/docs\b/.test(hash)) return { page: "docs" };
+  if (/^#\/markets\b/.test(hash)) return { page: "markets" };
   const m = hash.match(/^#\/q\/(\d+)/);
   if (m) return { page: "market", id: Number(m[1]) };
   const city = cityBySlug(hash.replace(/^#\/?/, "").split(/[/?]/)[0] ?? "");
@@ -35,12 +37,14 @@ export function App() {
   const route = useRoute();
   return (
     <>
-      <Header page={route.page === "docs" ? "docs" : "markets"} />
+      <Header page={route.page === "docs" ? "docs" : route.page === "markets" ? "markets" : "trade"} />
       <main className="page">
         {route.page === "market" ? (
           <MarketPage key={route.id} id={route.id} />
         ) : route.page === "docs" ? (
           <Docs />
+        ) : route.page === "markets" ? (
+          <Markets />
         ) : (
           <Lobby key={route.page === "city" ? route.city.slug : "all"} city={route.page === "city" ? route.city : null} />
         )}
@@ -50,7 +54,7 @@ export function App() {
 }
 
 /** The market a visitor lands on, as a trading site opens on its main market: the live question that closes soonest
- * (in `city`, if one is named), else the latest one. The switcher in its stats bar leads to the others. */
+ * (in `city`, if one is named), else the latest one. The Markets page lists the others. */
 function Lobby({ city }: { city: City | null }) {
   const questions = useQuestions();
   const now = useNow(60_000);

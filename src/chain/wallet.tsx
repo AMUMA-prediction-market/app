@@ -5,7 +5,7 @@ import { WalletAdapterNetwork, WalletReadyState, type WalletName } from "@solana
 import { ConnectionProvider, WalletProvider as AdapterProvider, useConnection, useWallet as useAdapter } from "@solana/wallet-adapter-react";
 import { ComputeBudgetProgram, TransactionMessage, VersionedTransaction } from "@solana/web3.js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CLUSTER, RPC_URL } from "../config";
+import { CLUSTER, RPC_URL, WS_URL } from "../config";
 import type { Tx } from "./aimm";
 
 /** What a sent transaction did: its signature and its logs, or why it failed. */
@@ -164,7 +164,7 @@ function Picker({ onPick, onClose }: { onPick: (name: WalletName) => void; onClo
 export function WalletProvider({ children }: { children: ReactNode }) {
   const network = CLUSTER === "devnet" ? WalletAdapterNetwork.Devnet : WalletAdapterNetwork.Mainnet;
   return (
-    <ConnectionProvider endpoint={RPC_URL} config={{ commitment: "confirmed" }}>
+    <ConnectionProvider endpoint={RPC_URL} config={{ commitment: "confirmed", wsEndpoint: WS_URL }}>
       {/* no adapters listed: Phantom and Solflare announce themselves through the Wallet Standard */}
       <AdapterProvider wallets={[]} autoConnect localStorageKey={`amuma-wallet-${network}`}>
         <Inner>{children}</Inner>
