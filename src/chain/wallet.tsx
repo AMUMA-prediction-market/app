@@ -22,6 +22,8 @@ interface WalletState {
   busy: boolean;
   /** The connected wallet's address, base58. */
   accountId: string | null;
+  /** The connected wallet's name: Phantom or Solflare. */
+  walletName: string | null;
   signIn(): void;
   signOut(): Promise<void>;
   /** Signs and sends the transactions in order, each confirmed before the next. Refuses while another request is open. */
@@ -94,8 +96,8 @@ function Inner({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ ready: true, failed: false, busy, accountId, signIn, signOut, send }),
-    [busy, accountId, signIn, signOut, send],
+    () => ({ ready: true, failed: false, busy, accountId, walletName: wallet?.adapter.name ?? null, signIn, signOut, send }),
+    [busy, accountId, wallet, signIn, signOut, send],
   );
   return (
     <WalletContext.Provider value={value}>

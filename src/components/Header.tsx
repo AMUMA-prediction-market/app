@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { CLUSTER, COLLATERAL, explorerAccount, WHITEPAPER_URL } from "../config";
+import { CLUSTER, COLLATERAL, explorerAccount } from "../config";
 import { useAccount, useTokenMeta } from "../hooks/data";
 import { useFaucet } from "../hooks/useFaucet";
 import { formatUnits } from "../lib/units";
 import { shortAccount } from "../lib/format";
 import { useWallet } from "../chain/wallet";
 
-/** The brand, and the signed-in account's balance in the demo's collateral (COLLATERAL), with its faucet. */
-export function Header() {
+/** The brand and the tabs, the network, and the connected wallet with its test-dollar balance and faucet. */
+export function Header({ page }: { page: "markets" | "docs" }) {
   const wallet = useWallet();
   const meta = useTokenMeta(COLLATERAL);
   const account = useAccount(COLLATERAL, wallet.accountId);
@@ -29,11 +29,19 @@ export function Header() {
         <a className="brand" href="#/" aria-label="AMUMA home">
           <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="AMUMA" width={120} height={30} />
         </a>
-        <span className="pill net-pill">Solana {CLUSTER === "devnet" ? "devnet" : "mainnet"}</span>
+        <nav className="nav-tabs">
+          <a href="#/" className={page === "markets" ? "on" : undefined}>
+            Markets
+          </a>
+          <a href="#/docs" className={page === "docs" ? "on" : undefined}>
+            Docs
+          </a>
+        </nav>
         <span className="spacer" />
-        <a className="small nav-link" href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
-          Docs
-        </a>
+        <span className="pill net-pill">
+          <span className="dot-live" />
+          Solana {CLUSTER === "devnet" ? "devnet" : "mainnet"}
+        </span>
         {wallet.accountId ? (
           <>
             {account.data && meta.data && (
@@ -41,10 +49,14 @@ export function Header() {
                 {formatUnits(account.data.balance, meta.data.decimals)} {meta.data.symbol}
               </span>
             )}
-            <div className="menu" ref={menu}>
-              <button className="btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-                {shortAccount(wallet.accountId)}
+            <div className="menu acct" ref={menu}>
+              <button className="btn chip" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+                <span className="dot-live" />
+                {shortAccount(wallet.accountId)} ▾
               </button>
+              <span className="acct-who">
+                {wallet.walletName ?? "Wallet"} · {CLUSTER === "devnet" ? "devnet" : "mainnet"}
+              </span>
               {open && (
                 <div className="menu-pop card">
                   {faucet.available && (
