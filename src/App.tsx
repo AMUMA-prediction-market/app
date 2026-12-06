@@ -3,21 +3,18 @@ import { Header } from "./components/Header";
 import { Docs } from "./components/Docs";
 import { Markets } from "./components/Markets";
 import { MarketPage } from "./components/MarketPage";
-import { useNow, useQuestions } from "./hooks/data";
-import { cityBySlug, cityOfTitle, type City } from "./lib/format";
-import { phaseOf } from "./chain/aimm";
+import { cityBySlug } from "./lib/format";
 
-type Route = { page: "home" } | { page: "docs" } | { page: "markets" } | { page: "city"; city: City } | { page: "market"; id: number };
+type Route = { page: "home"; city: string | null } | { page: "docs" } | { page: "market"; id: number };
 
-/** #/q/15 is a question, #/markets the list of them, #/docs the docs, #/new-york or #/london that city's next question, anything else the next
- * question of all. */
+/** #/q/15 is a question's page, #/docs the docs, anything else the markets; #/new-york or #/london the markets of that
+ * city. */
 function parse(hash: string): Route {
   if (/^#\/docs\b/.test(hash)) return { page: "docs" };
-  if (/^#\/markets\b/.test(hash)) return { page: "markets" };
   const m = hash.match(/^#\/q\/(\d+)/);
   if (m) return { page: "market", id: Number(m[1]) };
   const city = cityBySlug(hash.replace(/^#\/?/, "").split(/[/?]/)[0] ?? "");
-  return city ? { page: "city", city } : { page: "home" };
+  return { page: "home", city: city?.slug ?? null };
 }
 
 function useRoute(): Route {
@@ -37,31 +34,16 @@ export function App() {
   const route = useRoute();
   return (
     <>
-      <Header page={route.page === "docs" ? "docs" : route.page === "markets" ? "markets" : "trade"} />
+      <Header page={route.page === "docs" ? "docs" : "markets"} />
       <main className="page">
         {route.page === "market" ? (
           <MarketPage key={route.id} id={route.id} />
         ) : route.page === "docs" ? (
           <Docs />
-        ) : route.page === "markets" ? (
-          <Markets />
         ) : (
-          <Lobby key={route.page === "city" ? route.city.slug : "all"} city={route.page === "city" ? route.city : null} />
+          <Markets key={route.city ?? "all"} city={route.city} />
         )}
       </main>
     </>
   );
-}
-
-/** The market a visitor lands on, as a trading site opens on its main market: the live question that closes soonest
- * (in `city`, if one is named), else the latest one. The Markets page lists the others. */
-function Lobby({ city }: { city: City | null }) {
-  const questions = useQuestions();
-  const now = useNow(60_000);
-  const all = (questions.data ?? []).filter((q) => q.opened && (!city || cityOfTitle(q.title)?.slug === city.slug));
-  const live = all.filter((q) => phaseOf(q, now) === "trading").sort((a, b) => a.closeTime - b.closeTime);
-  const pick = live[0] ?? [...all].sort((a, b) => b.closeTime - a.closeTime)[0];
-  if (questions.isPending) return <div className="card skeleton" style={{ height: 420 }} />;
-  if (!pick) return <div className="card empty">{questions.isError ? "Could not reach Solana devnet. It will retry on its own." : "No questions yet."}</div>;
-  return <MarketPage key={pick.id} id={pick.id} />;
 }

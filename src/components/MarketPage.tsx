@@ -58,6 +58,9 @@ export function MarketPage({ id }: { id: number }) {
 
   return (
     <>
+      <a href="#/" className="small back-link">
+        ← Markets
+      </a>
       <div className="market-layout">
         <div className="stack" style={{ gap: 16 }}>
           <div className="ticker card">

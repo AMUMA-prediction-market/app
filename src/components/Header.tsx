@@ -7,7 +7,7 @@ import { shortAccount } from "../lib/format";
 import { useWallet } from "../chain/wallet";
 
 /** The brand and the tabs, the network, and the connected wallet with its test-dollar balance and faucet. */
-export function Header({ page }: { page: "trade" | "markets" | "docs" }) {
+export function Header({ page }: { page: "markets" | "docs" }) {
   const wallet = useWallet();
   const meta = useTokenMeta(COLLATERAL);
   const account = useAccount(COLLATERAL, wallet.accountId);
@@ -30,10 +30,7 @@ export function Header({ page }: { page: "trade" | "markets" | "docs" }) {
           <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="AMUMA" width={120} height={30} />
         </a>
         <nav className="nav-tabs">
-          <a href="#/" className={page === "trade" ? "on" : undefined}>
-            Trade
-          </a>
-          <a href="#/markets" className={page === "markets" ? "on" : undefined}>
+          <a href="#/" className={page === "markets" ? "on" : undefined}>
             Markets
           </a>
           <a href="#/docs" className={page === "docs" ? "on" : undefined}>

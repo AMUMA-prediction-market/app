@@ -1214,3 +1214,84 @@ a.switch-sym:hover {
   font-size: 18px;
   font-weight: 700;
 }
+
+/* ------------------------------------------------------------------ markets, as on Polymarket */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.chip-btn:hover {
+  color: var(--ink);
+}
+.chip-btn.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.market-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+.mcard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.mcard:hover {
+  text-decoration: none;
+  border-color: rgba(124, 58, 237, 0.45);
+  box-shadow: var(--pop-shadow);
+}
+.mcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mcard-sym {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.mcard-q {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.mcard-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+.mcard-answer {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mcard-won {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 16px;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--ink-3);
+}
