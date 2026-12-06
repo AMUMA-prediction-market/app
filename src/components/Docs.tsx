@@ -5,9 +5,7 @@ export function Docs() {
   return (
     <article className="docs">
       <div className="eyebrow">Docs</div>
-      <h1>
-        How <span className="grad-text">AMUMA</span> works
-      </h1>
+      <h1>How AMUMA works</h1>
       <p>AMUMA is a prediction market built on AIMM, the Adaptive Information Market Mechanism.</p>
 
       <a className="card wp-card" href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
