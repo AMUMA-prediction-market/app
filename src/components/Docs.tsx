@@ -1,7 +1,6 @@
 import { COLLATERAL, explorerAccount, PROGRAM_ID, WHITEPAPER_URL } from "../config";
 
-/** What the whitepaper does not say: how this site's markets run and how to trade them. The mechanism itself is the
- * whitepaper's. */
+/** The whitepaper, and where the program lives on chain. */
 export function Docs() {
   return (
     <article className="docs">
@@ -18,24 +17,6 @@ export function Docs() {
         </span>
         <span className="btn primary">Read on GitHub ↗</span>
       </a>
-
-      <section className="card">
-        <h2>These markets</h2>
-        <p>
-          Each day's highest temperature in New York and London, mirroring Polymarket's markets. Each question opens at
-          Polymarket's prices with a $100 fund priced like $500, and after the close its result is reported from
-          Polymarket's. Every holder is then paid automatically.
-        </p>
-      </section>
-
-      <section className="card">
-        <h2>Trading on devnet</h2>
-        <p>
-          Connect <strong>Phantom</strong> or <strong>Solflare</strong>, set to Solana devnet. The faucet in your account
-          menu sends 1,000 test dollars, and a little devnet SOL for fees if your wallet has almost none. Your first trade
-          on a question pays the small rent of your position, which comes back when it is paid out.
-        </p>
-      </section>
 
       <section className="card">
         <h2>On chain</h2>
