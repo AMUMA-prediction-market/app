@@ -1188,3 +1188,29 @@ a.switch-sym:hover {
   text-decoration: none;
   color: var(--accent);
 }
+
+.wp-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-color: rgba(124, 58, 237, 0.35);
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.07), rgba(6, 182, 212, 0.06)), var(--surface);
+  color: var(--ink);
+}
+.wp-card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+.wp-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wp-title {
+  font-size: 18px;
+  font-weight: 700;
+}

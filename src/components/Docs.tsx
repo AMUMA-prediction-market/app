@@ -14,6 +14,14 @@ export function Docs() {
         can be trusted, given what the pot can pay.
       </p>
 
+      <a className="card wp-card" href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
+        <span className="wp-text">
+          <span className="wp-title">Whitepaper</span>
+          <span className="small muted">AIMM: Adaptive Information Market Mechanism. The exact rules, with proofs.</span>
+        </span>
+        <span className="btn primary">Read on GitHub ↗</span>
+      </a>
+
       <section className="card">
         <h2>A question</h2>
         <p>
@@ -85,13 +93,6 @@ export function Docs() {
           <a href={explorerAccount(COLLATERAL)} target="_blank" rel="noreferrer">
             <code>{COLLATERAL}</code>
           </a>
-        </p>
-        <p>
-          The exact rules, with proofs, are in the{" "}
-          <a href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
-            whitepaper on GitHub ↗
-          </a>
-          .
         </p>
       </section>
     </article>
