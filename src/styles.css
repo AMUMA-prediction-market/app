@@ -338,18 +338,12 @@ button:disabled {
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
 }
 .stat {
-  background: var(--surface);
-  padding: 12px 14px;
+  padding: 0;
 }
 .stat .label {
   font-size: 12px;
@@ -359,14 +353,9 @@ button:disabled {
   align-items: center;
 }
 .stat .value {
-  font-size: 18px;
-  font-weight: 650;
-  margin-top: 2px;
-}
-@media (max-width: 640px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 1px;
 }
 
 .ladder-head,
@@ -1118,4 +1107,84 @@ button:disabled {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* ------------------------------------------------------------------ ticker and market switcher, as on the perp site */
+
+.ticker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+  padding: 14px 18px;
+}
+.ticker-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-left: auto;
+}
+.switch {
+  position: relative;
+}
+.switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+.switch-sym {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.switch-row .switch-sym {
+  font-size: 14px;
+}
+.switch-caret {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.switch-pop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  min-width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  background: var(--solid);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.switch-head {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  padding: 8px 10px 4px;
+}
+.switch-none {
+  padding: 6px 10px 10px;
+}
+.switch-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.switch-row:hover,
+.switch-row.on {
+  background: var(--surface-2);
+  text-decoration: none;
 }

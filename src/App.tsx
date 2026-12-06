@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
-import { CityPage } from "./components/CityPage";
 import { Docs } from "./components/Docs";
-import { Home } from "./components/Home";
 import { MarketPage } from "./components/MarketPage";
-import { cityBySlug, type City } from "./lib/format";
+import { useNow, useQuestions } from "./hooks/data";
+import { cityBySlug, cityOfTitle, type City } from "./lib/format";
+import { phaseOf } from "./chain/aimm";
 
 type Route = { page: "home" } | { page: "docs" } | { page: "city"; city: City } | { page: "market"; id: number };
 
-/** #/q/15 is a question, #/docs the docs, #/new-york or #/london a city, anything else the city picker. */
+/** #/q/15 is a question, #/docs the docs, #/new-york or #/london that city's next question, anything else the next
+ * question of all. */
 function parse(hash: string): Route {
   if (/^#\/docs\b/.test(hash)) return { page: "docs" };
   const m = hash.match(/^#\/q\/(\d+)/);
@@ -38,14 +39,25 @@ export function App() {
       <main className="page">
         {route.page === "market" ? (
           <MarketPage key={route.id} id={route.id} />
-        ) : route.page === "city" ? (
-          <CityPage key={route.city.slug} city={route.city} />
         ) : route.page === "docs" ? (
           <Docs />
         ) : (
-          <Home />
+          <Lobby key={route.page === "city" ? route.city.slug : "all"} city={route.page === "city" ? route.city : null} />
         )}
       </main>
     </>
   );
+}
+
+/** The market a visitor lands on, as a trading site opens on its main market: the live question that closes soonest
+ * (in `city`, if one is named), else the latest one. The switcher in its stats bar leads to the others. */
+function Lobby({ city }: { city: City | null }) {
+  const questions = useQuestions();
+  const now = useNow(60_000);
+  const all = (questions.data ?? []).filter((q) => q.opened && (!city || cityOfTitle(q.title)?.slug === city.slug));
+  const live = all.filter((q) => phaseOf(q, now) === "trading").sort((a, b) => a.closeTime - b.closeTime);
+  const pick = live[0] ?? [...all].sort((a, b) => b.closeTime - a.closeTime)[0];
+  if (questions.isPending) return <div className="card skeleton" style={{ height: 420 }} />;
+  if (!pick) return <div className="card empty">{questions.isError ? "Could not reach Solana devnet. It will retry on its own." : "No questions yet."}</div>;
+  return <MarketPage key={pick.id} id={pick.id} />;
 }

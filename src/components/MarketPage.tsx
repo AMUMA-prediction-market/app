@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { explorerAccount, PROGRAM_ID } from "../config";
 import { useHistory, useNow, usePolymarket, usePolymarketHistory, useQuestion, useTokenMeta } from "../hooks/data";
-import { cityOfTitle, dateTime, shortAccount, splitTitle, timeLeft } from "../lib/format";
-import { formatUnits } from "../lib/units";
+import { dateTime, shortAccount, splitTitle, timeLeft } from "../lib/format";
 import { slugFor } from "../lib/polymarket";
 import { isTrusted, phaseOf, type Question } from "../chain/aimm";
 import { Ladder, type Selection } from "./Ladder";
+import { MarketSwitcher } from "./MarketSwitcher";
 import { Position } from "./Position";
 import { PriceChart } from "./PriceChart";
 import { Stats } from "./Stats";
@@ -43,7 +43,6 @@ export function MarketPage({ id }: { id: number }) {
 
   const phase = phaseOf(q, now);
   const { title, replay } = splitTitle(q.title);
-  const city = cityOfTitle(q.title);
   const { decimals, symbol } = meta.data;
   const slug = slugFor(q.title, q.closeTime);
   // anyone can open a question on the contract, with any token and any resolver: only the demo's own can be traded here
@@ -59,31 +58,25 @@ export function MarketPage({ id }: { id: number }) {
 
   return (
     <>
-      <a href={city ? `#/${city.slug}` : "#/"} className="small">
-        ← {city ? `All ${city.name} questions` : "Choose a city"}
-      </a>
-      <div className="market-layout" style={{ marginTop: 12 }}>
+      <div className="market-layout">
         <div className="stack" style={{ gap: 16 }}>
-          <div className="market-head">
-            <div className="eyebrow">Daily high</div>
-            <h1>{title}</h1>
-            <div className="head-meta">
+          <div className="ticker card">
+            <MarketSwitcher q={q} />
+            <Stats q={q} decimals={decimals} symbol={symbol} />
+            <div className="ticker-meta">
               {phase === "trading" && <span className="pill live">Closes in {timeLeft(q.closeTime - now)}</span>}
               {phase === "closed" && <span className="pill warn">Closed, waiting for the result</span>}
               {phase === "halted" && <span className="pill warn">Stopped early, waiting for the result</span>}
               {phase === "resolved" && <span className="pill">Settled: {q.winner !== null ? q.answers[q.winner] : ""}</span>}
               {!trusted && <span className="pill warn">Not one of AMUMA's demo markets</span>}
-              {replay && trusted && <span className="pill">Replay of Polymarket's trades, with an arbitrageur</span>}
-              <span>Closes {dateTime(q.closeTime)}</span>
+              {replay && trusted && <span className="pill">Replay of Polymarket's trades</span>}
               {slug && trusted && (
-                <a href={`https://polymarket.com/event/${slug}`} target="_blank" rel="noreferrer">
-                  Same question on Polymarket ↗
+                <a className="small" href={`https://polymarket.com/event/${slug}`} target="_blank" rel="noreferrer">
+                  Polymarket ↗
                 </a>
               )}
             </div>
           </div>
-
-          <Stats q={q} decimals={decimals} symbol={symbol} />
 
           {history.isPending && q.opened ? (
             <div className="card card-pad small faint">Reading the price history from the chain…</div>
@@ -104,30 +97,16 @@ export function MarketPage({ id }: { id: number }) {
             onChart={setPicked}
           />
 
-          <div className="card card-pad small muted stack" style={{ gap: 8 }}>
-            <div style={{ fontWeight: 700, color: "var(--ink)" }}>How AMUMA prices this question</div>
-            <div>
-              The operator put up ${formatUnits(q.fund, decimals, 0)}, yet the curve prices as deep as a ${formatUnits(q.virtualLiquidity, decimals, 0)}{" "}
-              market, so trades move the
-              price less. Every winning token is paid min(1, pot ÷ winning tokens): in full while the pot covers the winners, and an equal share if it
-              ever does not.
-            </div>
-            <div>
-              The <strong>prediction range</strong> beside each price is what the price tells you once that payout is taken into account. While
-              the pot covers every answer it is the price itself; when it does not, it widens to show how far the price can be trusted. A trader who
-              believes the chance is above the range buys Yes; below it, No.
-            </div>
-            <div className="faint">
-              {trusted && `Resolved by ${shortAccount(q.resolver)} with Polymarket's result after the close. `}Question {q.id},{" "}
-              <a href={explorerAccount(q.address)} target="_blank" rel="noreferrer">
-                {shortAccount(q.address)}
-              </a>
-              , on program{" "}
-              <a href={explorerAccount(PROGRAM_ID)} target="_blank" rel="noreferrer">
-                {shortAccount(PROGRAM_ID)}
-              </a>
-              .
-            </div>
+          <div className="small faint">
+            {title}. {trusted && `Resolved with Polymarket's result after the close ${dateTime(q.closeTime)}. `}Question {q.id},{" "}
+            <a href={explorerAccount(q.address)} target="_blank" rel="noreferrer">
+              {shortAccount(q.address)}
+            </a>
+            , on program{" "}
+            <a href={explorerAccount(PROGRAM_ID)} target="_blank" rel="noreferrer">
+              {shortAccount(PROGRAM_ID)}
+            </a>
+            . How the prices, the pot and the prediction range work: <a href="#/docs">Docs</a>.
           </div>
         </div>
 
