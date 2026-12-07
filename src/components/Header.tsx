@@ -59,6 +59,11 @@ export function Header({ page }: { page: "markets" | "docs" }) {
               </span>
               {open && (
                 <div className="menu-pop card">
+                  {account.data && meta.data && (
+                    <span className="menu-balance num">
+                      {formatUnits(account.data.balance, meta.data.decimals)} {meta.data.symbol}
+                    </span>
+                  )}
                   {faucet.available && (
                     <button onClick={() => (setOpen(false), void faucet.run())} disabled={!faucet.ready}>
                       Get 1,000 test {meta.data?.symbol ?? "dollars"}
@@ -78,7 +83,8 @@ export function Header({ page }: { page: "markets" | "docs" }) {
           </button>
         ) : (
           <button className="btn primary" onClick={wallet.signIn} disabled={!wallet.ready}>
-            Connect wallet
+            <span className="wide-only">Connect wallet</span>
+            <span className="narrow-only">Connect</span>
           </button>
         )}
       </div>

@@ -1295,3 +1295,76 @@ a.switch-sym:hover {
   margin-bottom: 12px;
   color: var(--ink-3);
 }
+
+/* ------------------------------------------------------------------ phones: keep the header inside the screen */
+
+/* the header hides the balance under 680px, so the wallet menu shows it there */
+.menu-balance {
+  display: none;
+  padding: 8px 10px 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 680px) {
+  .menu-balance {
+    display: block;
+  }
+}
+
+.narrow-only {
+  display: none;
+}
+@media (max-width: 480px) {
+  .topbar-inner {
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .brand-logo {
+    height: 22px;
+  }
+  .nav-tabs {
+    gap: 0;
+  }
+  .nav-tabs a {
+    padding: 6px 7px;
+    font-size: 14px;
+  }
+  .topbar .btn {
+    padding: 7px 10px;
+    font-size: 14px;
+  }
+  .topbar .brand-sub,
+  .acct-who {
+    display: none;
+  }
+  .wide-only {
+    display: none;
+  }
+  .narrow-only {
+    display: inline;
+  }
+}
+@media (max-width: 360px) {
+  .topbar-inner {
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .brand-logo {
+    height: 18px;
+  }
+  .nav-tabs a {
+    padding: 6px 5px;
+    font-size: 13px;
+  }
+  .topbar .btn {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .topbar .chip {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .topbar .chip .dot-live {
+    display: none;
+  }
+}
