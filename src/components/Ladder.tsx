@@ -1,6 +1,6 @@
 import { formatCents, formatPercent, WAD, wadToNumber } from "../lib/units";
 import type { PolyQuote } from "../lib/polymarket";
-import type { Phase, Question } from "../near/aimm";
+import type { Phase, Question } from "../chain/aimm";
 
 export interface Selection {
   range: number;

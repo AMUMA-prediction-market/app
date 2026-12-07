@@ -1,22 +1,30 @@
-import { useAccount, useTokenMeta } from "./data";
-import { GAS_NEEDED } from "./useGasFaucet";
-import { useTransaction } from "./useTransaction";
-import { faucetTx } from "../near/token";
-import { useWallet } from "../near/wallet";
+import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useToast } from "../components/Toasts";
+import { explorerTx, FAUCET_URL } from "../config";
 
-/** Mints 1,000 test dollars to the signed-in account, registering it with the token first if it needs that. */
-export function useFaucet(token: string | undefined) {
-  const wallet = useWallet();
-  const meta = useTokenMeta(token);
-  const account = useAccount(token, wallet.accountId);
-  const tx = useTransaction();
-  // an account without NEAR cannot pay the registration and gas, so it gets gas first
-  const needsGas = !!account.data && account.data.near < GAS_NEEDED;
-  const ready = !!token && !!meta.data && !!account.data && !needsGas && !tx.pending && !wallet.busy;
-  const run = () => {
-    if (!ready) return;
-    const amount = 1_000n * 10n ** BigInt(meta.data!.decimals);
-    void tx.run([faucetTx(token!, amount, account.data!.registered ? null : account.data!.registrationCost)], null, () => `1,000 ${meta.data!.symbol} are in your account.`);
+/** What an account needs in SOL to trade: the fees and the rent of a position, which comes back at redemption. */
+export const SOL_NEEDED = 10_000_000n; // 0.01 SOL
+
+/** Asks the site's faucet for 1,000 test dollars, and a little SOL for fees if the account has almost none. */
+export function useFaucet(accountId: string | null) {
+  const toast = useToast();
+  const client = useQueryClient();
+  const [pending, setPending] = useState(false);
+  const run = async () => {
+    if (!accountId || !FAUCET_URL) return;
+    setPending(true);
+    try {
+      const res = await fetch(FAUCET_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ account: accountId }) });
+      const body = (await res.json()) as { tx?: string; error?: string; text?: string };
+      if (!res.ok || !body.tx) toast({ kind: "error", text: body.error ?? "The faucet did not answer" });
+      else toast({ text: body.text ?? "1,000 test dollars are on their way.", href: explorerTx(body.tx), linkText: "View transaction" });
+    } catch {
+      toast({ kind: "error", text: "The faucet could not be reached" });
+    } finally {
+      setPending(false);
+      void client.invalidateQueries();
+    }
   };
-  return { ready, needsGas, run, pending: tx.pending };
+  return { available: !!FAUCET_URL, ready: !!accountId && !!FAUCET_URL && !pending, run, pending };
 }

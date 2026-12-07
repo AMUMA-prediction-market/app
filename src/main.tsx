@@ -1,9 +1,10 @@
+import "./chain/polyfill";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Component, StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { ToastProvider } from "./components/Toasts";
-import { WalletProvider } from "./near/wallet";
+import { WalletProvider } from "./chain/wallet";
 import "./styles.css";
 
 /** Catches an error thrown while rendering, so the page shows a message and a way back instead of going blank. */

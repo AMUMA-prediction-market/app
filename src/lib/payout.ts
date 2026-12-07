@@ -1,7 +1,7 @@
 /** What a winning token is paid: min(1, pot ÷ the tokens that win), the same for every winner whenever it was bought.
  * These estimate it after a trade, so the trade form can say what the buyer would be paid. */
 import { WAD } from "./units";
-import type { Question } from "../near/aimm";
+import type { Question } from "../chain/aimm";
 
 /** The tokens that pay if `answer` wins: YES on it, and NO on every other answer. */
 export function winningSupply(q: Question, answer: number): bigint {

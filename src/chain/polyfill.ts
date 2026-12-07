@@ -1,4 +1,4 @@
-/** The wallet SDKs were written for Node: they use Buffer and read process.env. Imported before them, so both are there
+/** The Solana libraries were written for Node: they use Buffer and read process.env. Imported first, so both are there
  * when they load. */
 import { Buffer } from "buffer";
 
