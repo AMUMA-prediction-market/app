@@ -13,7 +13,7 @@ export function Docs() {
           <span className="wp-title">Whitepaper</span>
           <span className="small muted">AIMM: Adaptive Information Market Mechanism. The mechanism, its rules and proofs.</span>
         </span>
-        <span className="btn primary">Read the whitepaper ↗</span>
+        <span className="btn primary">Read on GitHub ↗</span>
       </a>
 
       <section className="card">

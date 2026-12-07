@@ -2,8 +2,8 @@
 
 Demo at [AMUMA-cv4.pages.dev](https://AMUMA-cv4.pages.dev)
 
-The market runs on Solana devnet. The whitepaper is at
-[amuma-cv4.pages.dev/whitepaper.pdf](https://amuma-cv4.pages.dev/whitepaper.pdf).
+The market runs on Solana devnet. The whitepaper is in
+[AMUMA-prediction-market/whitepaper](https://github.com/AMUMA-prediction-market/whitepaper).
 
 ## Run it
 
