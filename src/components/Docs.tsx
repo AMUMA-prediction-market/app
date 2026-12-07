@@ -8,13 +8,15 @@ export function Docs() {
       <h1>How AMUMA works</h1>
       <p>AMUMA is a prediction market built on AIMM, the Adaptive Information Market Mechanism.</p>
 
-      <a className="card wp-card" href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
+      <div className="card wp-card">
         <span className="wp-text">
           <span className="wp-title">Whitepaper</span>
           <span className="small muted">AIMM: Adaptive Information Market Mechanism. The mechanism, its rules and proofs.</span>
         </span>
-        <span className="btn primary">Read on GitHub ↗</span>
-      </a>
+        <a className="btn primary" href={WHITEPAPER_URL} target="_blank" rel="noreferrer">
+          Read on GitHub ↗
+        </a>
+      </div>
 
       <section className="card">
         <h2>On chain</h2>
